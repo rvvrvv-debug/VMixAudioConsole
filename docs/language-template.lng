@@ -1,0 +1,56 @@
+# VMixAudioConsole language file / шаблон языка
+# 1. Переименуйте файл, например в Deutsch.lng (расширение .lng обязательно).
+# 2. Измените language=Deutsch ниже — это имя появится в SETUP → Язык.
+# 3. Переводите значения после '=', ключи не меняйте; сохраняйте %d, %ls, %.1f и т. п.
+# 4. Кодировка UTF-8. Недостающие ключи берутся из встроенного английского.
+# Файлы *.lng рядом с VMixAudioConsole.exe подхватываются автоматически.
+# 1. Rename this file, e.g. Deutsch.lng (.lng extension required).
+# 2. Change language=Deutsch below — this name appears in SETUP -> Language.
+# 3. Translate values after '='; keep keys and %d / %ls / %.1f placeholders.
+# 4. UTF-8. Missing keys fall back to built-in English.
+language=Template
+code=template
+app.ai=AI assistant: %ls
+app.subtitle=audio input console
+bus.empty=No visible inputs on bus “%ls”
+bus.label.a=Studio
+bus.label.b=Zoom
+bus.label.c=Record
+bus.label.d=Cable D
+dev.label=Developer mode
+edit.hint.bus=bus label · Enter — save, Esc — cancel
+edit.hint.input=input name · empty = as in vMix · Enter — save
+err.d2d=Failed to initialize Direct2D/DirectWrite
+err.window=Failed to create window
+link.cancel=Cancel
+link.err.host=Enter vMix IP or hostname
+link.err.http=HTTP port: integer 1–65535
+link.err.tcp=TCP port: integer 1–65535
+link.hint=Esc — cancel · Enter — save · Tab — field
+link.host=vMix host / IP
+link.http=HTTP port
+link.login=Login
+link.password=Password
+link.save=Save & connect
+link.showpass=show password
+link.subtitle=Settings are saved to VMixAudioConsole.ini and applied immediately (vMix polling restarts).
+link.tcp=TCP port
+link.title=Connect to vMix
+main.check_config=Check VMixAudioConsole.ini and vMix Web Controller
+main.empty=No visible audio inputs — enable them in SETUP
+main.no_data=No data from vMix
+master.bus=bus master
+master.mix=Master mix
+service.info=service: %d Hz · XML %.1f KB · commands %llu · errors %llu
+setup.counts=total: %d · with audio: %d · visible: %d · hidden: %d
+setup.hint=Visible checkbox — show input in console (off: AudioOff + SoloOff, buses kept); new inputs are hidden. MONO — manual flag (BAL → MONO); vMix does not expose channels via API.
+setup.lang=Language
+setup.no_audio=no audio
+setup.no_connection=No connection to vMix
+setup.no_vmix_inputs=vMix returned no inputs
+setup.settings.title=Interface settings
+setup.theme=Theme
+setup.theme.dark=Dark
+setup.theme.light=Light
+status.connected=vMix %ls%ls · %ls:%d · inputs: %d (audio: %d) · %d Hz
+status.noconn=NO CONNECTION · %ls:%d%ls

@@ -1,0 +1,16 @@
+# Сборка и локальные артефакты — создаются заново на новой машине
+dist/
+obj/
+.tmp/
+.vs/
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.ini
+*.log
+*.log.1
+*.state
+*.state.tmp
+*.tmp
+*.user
