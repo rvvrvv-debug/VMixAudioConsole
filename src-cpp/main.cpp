@@ -56,7 +56,7 @@ static bool g_tracking = false;
 static float g_uiScale = 1.0f; // DPI / 96: координаты и шрифты в DIP, ввод мыши переводим из физ. пикселей
 static bool g_themeLight = false; // светлая тема: Col() перекрашивает палитру
 
-static const wchar_t* kWndClass = L"VMixAudioConsoleWnd";
+static const wchar_t* kWndClass = APP_WND_CLASS;
 static const wchar_t* kAppTitle = L"VMixAudioConsole";
 
 // Палитра шин: M, A..G
@@ -1219,7 +1219,11 @@ static void DrawLinkModal(float W, float H) {
     FillRRectVGrad(panel, 12.0f, Col(0x162330), Col(0x0d151e));
     StrokeRRect(panel, 12.0f, Col(0x2f4760), 1.3f);
     Text(Tr(L"link.title"), D2D1::RectF(px + 24, py + 16, px + pw - 24, py + 44), g_fBig, Col(0xf1f6fb));
+    #ifdef DEMO_BUILD
+    Text(Tr(L"demo.link.subtitle"), D2D1::RectF(px + 24, py + 46, px + pw - 24, py + 64), g_fSmall, Col(0x8ea1b5));
+#else
     Text(Tr(L"link.subtitle"), D2D1::RectF(px + 24, py + 46, px + pw - 24, py + 64), g_fSmall, Col(0x8ea1b5));
+#endif
 
     const std::wstring labels[5] = { Tr(L"link.host"), Tr(L"link.http"), Tr(L"link.tcp"), Tr(L"link.login"), Tr(L"link.password") };
     float fieldX = px + 150.0f, fieldW = pw - 150.0f - 24.0f;
@@ -1303,7 +1307,11 @@ static void Render() {
     Text(L"vA", logoR, g_fMed, Col(0x06202a));
 
     Text(L"vMix Audio", D2D1::RectF(54, 11, 160, 29), g_fHead, Col(0xf1f6fb));
+    #ifdef DEMO_BUILD
+    Text(Tr(L"demo.subtitle"), D2D1::RectF(54, 27, 180, 42), g_fTiny, Col(0x7f93a8));
+#else
     Text(Tr(L"app.subtitle"), D2D1::RectF(54, 27, 180, 42), g_fTiny, Col(0x7f93a8));
+#endif
 
     // статус
     float sx = 196.0f;
@@ -1312,10 +1320,14 @@ static void Render() {
         int audioCount = 0;
         for (const auto& in : snap.inputs) if (in.hasAudio) ++audioCount;
         int hz = (1000 + g_cfg.pollMs / 2) / std::max(20, g_cfg.pollMs);
+#ifdef DEMO_BUILD
+        std::wstring st = TrFmt(L"demo.status", (int)snap.inputs.size(), audioCount, hz);
+#else
         std::wstring ed = snap.edition.empty() ? L"" : (L" " + snap.edition);
         std::wstring st = TrFmt(L"status.connected", snap.version.c_str(), ed.c_str(), g_cfg.host.c_str(), g_cfg.httpPort,
                                 (int)snap.inputs.size(), audioCount, hz);
         if (!g_cfg.password.empty()) st += L" · auth: Basic";
+#endif
         Text(st, D2D1::RectF(sx + 10, 15, W - 120, 43), g_fSmall, Col(0xa9bbce));
     } else {
         std::wstring suffix = snap.error.empty() ? L"" : (L" · " + snap.error);
@@ -1335,7 +1347,11 @@ static void Render() {
     {
         D2D1_RECT_F pill = D2D1::RectF(W - 96, 19, W - 20, 39);
         RaisedFace(pill, 5.0f, Col(0x2c2350), Col(0x19142e), Col(0x55458a), 1.0f, true);
+#ifdef DEMO_BUILD
+        Text(L"DEMO", pill, g_fTinyB, Col(0xc4b5fd));
+#else
         Text(L"DIRECT", pill, g_fTinyB, Col(0xc4b5fd));
+#endif
     }
 
     // ---------------- Закладки ----------------
@@ -2366,7 +2382,7 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 
 int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nShow) {
     // Один экземпляр на сессию Windows: второй запуск будит уже открытое окно
-    HANDLE singleMutex = CreateMutexW(nullptr, TRUE, L"Local\\VMixAudioConsole.SingleInstance");
+    HANDLE singleMutex = CreateMutexW(nullptr, TRUE, APP_MUTEX_NAME);
     if (singleMutex && GetLastError() == ERROR_ALREADY_EXISTS) {
         CloseHandle(singleMutex);
         HWND existing = FindWindowW(kWndClass, nullptr);
@@ -2408,7 +2424,7 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int nShow) {
     Log(L"Конфиг: %ls; vMix %ls:%d (HTTP), %d (TCP); логин: %ls; пароль: %ls",
         g_cfg.configPath.c_str(), g_cfg.host.c_str(), g_cfg.httpPort, g_cfg.tcpPort,
         g_cfg.login.c_str(), g_cfg.password.empty() ? L"(пусто)" : L"(задан)");
-    std::wstring statePath = g_cfg.exeDir + L"\\VMixAudioConsole.state";
+    std::wstring statePath = g_cfg.exeDir + L"\\" APP_DATA_PREFIX L".state";
     g_state.path = statePath;
     DeleteFileW((statePath + L".tmp").c_str()); // остаток от прерванной записи
     bool stateExisted = LoadAppState(g_state, statePath);

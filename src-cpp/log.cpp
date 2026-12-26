@@ -23,7 +23,7 @@ static void WriteLog(const wchar_t* level, const wchar_t* fmt, va_list ap) {
 
     std::lock_guard<std::mutex> lock(g_logMtx);
     if (g_logPath.empty()) g_logPath = g_cfg.logPath;
-    if (g_logPath.empty()) g_logPath = L"VMixAudioConsole.log";
+    if (g_logPath.empty()) g_logPath = APP_DATA_PREFIX L".log";
     // простая ротация: не даём журналу разрастаться (4 МБ -> .1)
     {
         WIN32_FILE_ATTRIBUTE_DATA fad = {};

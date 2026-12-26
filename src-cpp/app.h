@@ -24,7 +24,17 @@
 #include <map>
 #include <set>
 
+#ifdef DEMO_BUILD
+#define APP_NAME L"VMixAudioConsole Demo"
+#define APP_DATA_PREFIX L"VMixAudioConsole-Demo"
+#define APP_WND_CLASS L"VMixAudioConsoleDemoWnd"
+#define APP_MUTEX_NAME L"Local\\VMixAudioConsole.Demo.SingleInstance"
+#else
 #define APP_NAME L"VMixAudioConsole"
+#define APP_DATA_PREFIX L"VMixAudioConsole"
+#define APP_WND_CLASS L"VMixAudioConsoleWnd"
+#define APP_MUTEX_NAME L"Local\\VMixAudioConsole.SingleInstance"
+#endif
 #define APP_VERSION L"1.0.0"
 #define APP_AUTHOR L"Виктор (RVic)"
 #define APP_SITE_LABEL L"rvicpro.ru"

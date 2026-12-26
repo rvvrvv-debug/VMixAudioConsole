@@ -53,8 +53,8 @@ std::wstring GetExeDir() {
 
 bool LoadConfig(Config& cfg) {
     cfg.exeDir = GetExeDir();
-    cfg.configPath = cfg.exeDir + L"\\VMixAudioConsole.ini";
-    cfg.logPath = cfg.exeDir + L"\\VMixAudioConsole.log";
+    cfg.configPath = cfg.exeDir + L"\\" APP_DATA_PREFIX L".ini";
+    cfg.logPath = cfg.exeDir + L"\\" APP_DATA_PREFIX L".log";
     DeleteFileW((cfg.configPath + L".tmp").c_str()); // остаток от прерванной записи
 
     std::ifstream in(WideToUtf8(cfg.configPath), std::ios::binary);

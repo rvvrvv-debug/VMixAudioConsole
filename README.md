@@ -103,10 +103,28 @@ Windows-exe без сторонних библиотек, управление �
 cd src-cpp
 build.cmd           :: MSVC, релиз -> ..\dist\VMixAudioConsole.exe (~0.65 МБ)
 build-mingw.cmd     :: MinGW-w64 -> ..\dist\VMixAudioConsole.exe (~1.5 МБ)
+build-demo.cmd      :: MSVC, демо-симулятор -> ..\dist\VMixAudioConsole-Demo.exe (~0.6 МБ)
 ```
 
 `build-mingw.cmd` ищет `C:\Tools\w64devkit\bin\g++.exe`, а если его нет —
 `g++.exe` в `PATH`.
+
+## Демо-режим (симулятор интерфейса)
+
+`build-demo.cmd` собирает отдельный **`VMixAudioConsole-Demo.exe`** — тот же
+интерфейс, но без vMix, сети и звука, для ознакомления и сбора замечаний:
+
+- 13 виртуальных входов (10 аудио + 3 видео), шины A–G, Master; живые метры,
+  расчётный post-fader, периодический пик Host Mic для демонстрации клипа;
+- работают фейдеры, энкодеры GAIN/BAL, Mute/Solo, шины, локальные подписи,
+  SETUP (visible, MONO), темы Тёмная/Светлая, языки RU/EN и внешние `*.lng`;
+- в шапке показывается «ДЕМО-РЕЖИМ · виртуальный vMix 30», метка **DEMO**;
+  окно LINK открывается, но подключение не выполняется (только сохраняет
+  demo-настройки);
+- демо использует свои файлы `VMixAudioConsole-Demo.ini`, `.state`, `.log` и
+  отдельный single-instance мьютекс, поэтому может работать рядом с обычной
+  версией и не трогает её состояние. Для сброса демо удалите
+  `VMixAudioConsole-Demo.state` рядом с exe.
 
 ## Запуск и настройка
 
@@ -196,7 +214,7 @@ vMix отдаёт в `meterF1/F2` уже post-fader сигнал: левый «p
 ## Структура
 
 ```
-src-cpp/   app.h, main.cpp, vmix.cpp, config.cpp, log.cpp, state.cpp, loc.cpp, build*.cmd
+src-cpp/   app.h, main.cpp, vmix.cpp, config.cpp, log.cpp, state.cpp, loc.cpp, vmix_demo.cpp, build*.cmd
 docs/      ini.md, VMixAudioConsole.ini.example, language-template.lng
 LICENSE, README.md, CHANGELOG.md, VERSION
 ```

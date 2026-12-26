@@ -23,7 +23,13 @@ static void AddBilingual(const wchar_t* key, const wchar_t* ru, const wchar_t* e
 
 static void BuildBuiltin() {
     if (!g_en.empty()) return;
-    AddBilingual(L"app.subtitle", L"пульт аудиовходов", L"audio input console");
+    AddBilingual(L"demo.subtitle", L"демо-симулятор интерфейса", L"interface demo simulator");
+    AddBilingual(L"demo.status",
+        L"ДЕМО-РЕЖИМ · виртуальный vMix 30 · входов: %d (аудио: %d) · %d Гц",
+        L"DEMO MODE · virtual vMix 30 · inputs: %d (audio: %d) · %d Hz");
+    AddBilingual(L"demo.link.subtitle",
+        L"Демо-режим: настройки сохраняются в VMixAudioConsole-Demo.ini; подключение к vMix не выполняется — это симулятор для ознакомления с интерфейсом.",
+        L"Demo mode: settings are saved to VMixAudioConsole-Demo.ini; no connection to vMix is made — this is a simulator for UI preview.");    AddBilingual(L"app.subtitle", L"пульт аудиовходов", L"audio input console");
     AddBilingual(L"app.ai", L"AI-ассистент: %ls", L"AI assistant: %ls");
     AddBilingual(L"status.connected",
         L"vMix %ls%ls · %ls:%d · входов: %d (аудио: %d) · %d Гц",
