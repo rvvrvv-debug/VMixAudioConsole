@@ -12,6 +12,15 @@ Windows-exe без сторонних библиотек, управление �
   API Windows (Direct2D, DirectWrite, WinHTTP, Winsock), сторонних
   библиотек и проприетарных компонентов нет.
 
+## Скриншоты
+
+![MAIN — тёмная тема](docs/screenshots/demo-main.png)
+
+| MAIN — светлая тема (English) | SETUP — тёмная тема | SETUP — светлая тема (English) |
+|---|---|---|
+| ![MAIN — светлая тема, English](docs/screenshots/demo-main-light-en.png) | ![SETUP — тёмная тема](docs/screenshots/demo-setup.png) | ![SETUP — светлая тема, English](docs/screenshots/demo-setup-light-en.png) |
+
+Скриншоты сделаны в демо-симуляторе (`VMixAudioConsole-Demo.exe`) на виртуальных данных.
 ## Возможности
 
 - **Прямой опрос vMix** по HTTP `GET /api` (WinHTTP, 15 Гц, Basic Auth при
